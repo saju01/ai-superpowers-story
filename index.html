@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Superpowers — The Story</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#07070E">
+  <style>
+    /* Critical inline — prevent FOUC */
+    .scene { opacity: 0; }
+    .scene.active { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- Ambient particle background -->
+<canvas id="ambient" aria-hidden="true"></canvas>
+
+<!-- Vignette overlay -->
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- Progress bar -->
+<div id="progress" role="progressbar" aria-label="Presentation progress"></div>
+
+<!-- Scene counter -->
+<div id="counter" aria-live="polite">1 / 8</div>
+
+<!-- Keyboard hint (auto-fades) -->
+<div id="keyhint" aria-hidden="true">
+  <kbd>→</kbd> next &nbsp; <kbd>←</kbd> back &nbsp; <kbd>F</kbd> fullscreen &nbsp; <kbd>N</kbd> notes
+</div>
+
+<!-- Presenter notes overlay -->
+<aside id="notes-panel" aria-hidden="true">
+  <div class="notes-eyebrow">Presenter Notes</div>
+  <div id="notes-title">Scene 1 — Hook</div>
+  <div id="notes-body"></div>
+</aside>
+
+<div id="presentation">
+
+  <!-- =====================================================
+       SCENE 1 — Hook: Everyone Gets Superpowers
+       ===================================================== -->
+  <section class="scene scene-hook active" aria-label="Scene 1: Hook">
+    <div class="accent-glow" style="background: var(--copilot-purple); top: -200px; right: -100px;"></div>
+    <div class="icon-burst scale-in">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="core"></div>
+    </div>
+    <div class="label fade-up">A new era</div>
+    <h1 class="headline fade-up">
+      Everyone just got <span class="gradient-text">superpowers</span>
+    </h1>
+    <p class="subline fade-up">
+      What happens when every person in your organization can do the work of ten?
+    </p>
+  </section>
+
+  <!-- =====================================================
+       SCENE 2 — Old World / Manual Work
+       ===================================================== -->
+  <section class="scene scene-old" aria-label="Scene 2: The Old World">
+    <div class="accent-glow" style="background: #3a3a5c; top: 50%; left: -200px;"></div>
+    <div class="label fade-up">Before</div>
+    <h1 class="headline fade-up" style="font-size: clamp(2.2rem, 4.5vw, 4rem);">
+      The old world was <span style="color: var(--text-muted);">manual</span>
+    </h1>
+    <p class="subline fade-up">
+      Copy. Paste. Approve. Repeat. Every task touched by human hands.
+    </p>
+    <div class="grid-icons stagger">
+      <div class="grid-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        <span>Manual docs</span>
+      </div>
+      <div class="grid-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        <span>Email loops</span>
+      </div>
+      <div class="grid-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-8"/><path d="M22 19H2"/></svg>
+        <span>Reports</span>
+      </div>
+      <div class="grid-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Searching</span>
+      </div>
+      <div class="grid-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Rewriting</span>
+      </div>
+      <div class="grid-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h7l2 2h9v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        <span>Files</span>
+      </div>
+      <div class="grid-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+        <span>Waiting</span>
+      </div>
+      <div class="grid-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v6"/><path d="M12 15v6"/><path d="M3 12h6"/><path d="M15 12h6"/><circle cx="12" cy="12" r="2.5"/></svg>
+        <span>Context switch</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SCENE 3 — AI + Agents Transform the Individual
+       ===================================================== -->
+  <section class="scene scene-individual" aria-label="Scene 3: AI Transforms the Individual">
+    <div class="accent-glow" style="background: var(--copilot-pink); bottom: -200px; left: 50%; transform: translateX(-50%);"></div>
+    <div class="label fade-up">The shift</div>
+    <h1 class="headline fade-up">
+      AI makes <span class="gradient-text">one person</span> extraordinary
+    </h1>
+    <p class="subline fade-up">
+      Copilot and agents handle the grunt work. You focus on judgment, creativity, strategy.
+    </p>
+    <div class="multiplier">
+      <div class="mult-badge">10x</div>
+      <div class="mult-label">
+        Output per person.<br>
+        Not by working harder —<br>
+        by working with AI.
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SCENE 4 — Whole Organization Transforms
+       ===================================================== -->
+  <section class="scene scene-org" aria-label="Scene 4: Org-Wide Transformation">
+    <div class="accent-glow" style="background: var(--ms-blue); top: -150px; left: 50%; transform: translateX(-50%);"></div>
+    <div class="label fade-up">Scale</div>
+    <h1 class="headline fade-up" style="font-size: clamp(2rem, 4vw, 3.5rem);">
+      Now multiply that across the <span class="blue-text">entire org</span>
+    </h1>
+    <div class="org-visual">
+      <!-- Center hub -->
+      <div class="node center-node">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <!-- Outer nodes -->
+      <div class="node" style="left: 50%; top: 2%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ms-blue-light)" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+      </div>
+      <div class="node" style="left: 88%; top: 25%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ms-blue-light)" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+      </div>
+      <div class="node" style="left: 95%; top: 60%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--copilot-purple)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="node" style="left: 72%; top: 90%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ms-blue-light)" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+      </div>
+      <div class="node" style="left: 28%; top: 90%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--copilot-purple)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="node" style="left: 5%; top: 60%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ms-blue-light)" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+      </div>
+      <div class="node" style="left: 12%; top: 25%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ms-blue-light)" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+      </div>
+      <!-- Connection lines -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;" viewBox="0 0 400 400" aria-hidden="true">
+        <line class="connection" x1="200" y1="200" x2="200" y2="30" stroke="url(#grad1)" stroke-width="1.5" opacity="0"/>
+        <line class="connection" x1="200" y1="200" x2="360" y2="115" stroke="url(#grad1)" stroke-width="1.5" opacity="0"/>
+        <line class="connection" x1="200" y1="200" x2="385" y2="255" stroke="url(#grad1)" stroke-width="1.5" opacity="0"/>
+        <line class="connection" x1="200" y1="200" x2="300" y2="370" stroke="url(#grad1)" stroke-width="1.5" opacity="0"/>
+        <line class="connection" x1="200" y1="200" x2="125" y2="370" stroke="url(#grad1)" stroke-width="1.5" opacity="0"/>
+        <line class="connection" x1="200" y1="200" x2="30" y2="255" stroke="url(#grad1)" stroke-width="1.5" opacity="0"/>
+        <line class="connection" x1="200" y1="200" x2="55" y2="115" stroke="url(#grad1)" stroke-width="1.5" opacity="0"/>
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--ms-blue)" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="var(--copilot-purple)" stop-opacity="0.25"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SCENE 5 — Shadow Side / Threats Emerge
+       ===================================================== -->
+  <section class="scene scene-shadow" aria-label="Scene 5: The Shadow Side">
+    <div class="accent-glow" style="background: var(--threat-red); top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+    <div class="label fade-up" style="color: var(--threat-amber);">The other side</div>
+    <h1 class="headline fade-up glitch-text" data-text="But there's a shadow">
+      But there's a <span class="red-text">shadow</span>
+    </h1>
+    <p class="subline fade-up">
+      Every superpower creates a new attack surface.<br>
+      The same tools that empower your people also empower your adversaries.
+    </p>
+  </section>
+
+  <!-- =====================================================
+       SCENE 6 — AI Empowers Attackers
+       ===================================================== -->
+  <section class="scene scene-attackers" aria-label="Scene 6: AI-Powered Threats">
+    <div class="accent-glow" style="background: var(--threat-red); bottom: -200px; right: -100px;"></div>
+    <div class="label fade-up" style="color: var(--threat-red);">Threat landscape</div>
+    <h1 class="headline fade-up" style="font-size: clamp(2rem, 4vw, 3.5rem);">
+      Attackers have AI too
+    </h1>
+    <div class="threat-cards">
+      <div class="threat-card">
+        <div class="tc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c3.5 0 7 2.2 8.5 5.5C19 11.8 15.5 14 12 14s-7-2.2-8.5-5.5C5 5.2 8.5 3 12 3Z"/><path d="M12 14v7"/><path d="M9 21h6"/></svg>
+        </div>
+        <div class="tc-label">Deepfake<br>Social Engineering</div>
+      </div>
+      <div class="threat-card">
+        <div class="tc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
+        </div>
+        <div class="tc-label">Automated<br>Exploit Chains</div>
+      </div>
+      <div class="threat-card">
+        <div class="tc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19c4-5 12-5 16 0"/><path d="M6.5 14.5a8 8 0 0 1 11 0"/><path d="M9.5 10.5a4 4 0 0 1 5 0"/><circle cx="12" cy="17" r="1"/></svg>
+        </div>
+        <div class="tc-label">AI-Powered<br>Data Exfiltration</div>
+      </div>
+      <div class="threat-card">
+        <div class="tc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M12 14v2"/></svg>
+        </div>
+        <div class="tc-label">Identity<br>Compromise</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SCENE 7 — Microsoft 365 E7 Enters
+       ===================================================== -->
+  <section class="scene scene-e7" aria-label="Scene 7: Microsoft 365 E7">
+    <div class="accent-glow" style="background: var(--shield-green); top: -100px; left: 50%; transform: translateX(-50%);"></div>
+    <div class="shield-container scale-in">
+      <div class="shield-hex">
+        <svg viewBox="0 0 200 220" fill="none" aria-hidden="true">
+          <path d="M100 10 L185 55 L185 165 L100 210 L15 165 L15 55 Z"
+                stroke="var(--shield-green)" stroke-width="2" fill="rgba(0,210,106,0.04)">
+            <animate attributeName="stroke-opacity" values="0.3;1;0.3" dur="3.5s" repeatCount="indefinite"/>
+          </path>
+          <path d="M100 30 L170 65 L170 155 L100 190 L30 155 L30 65 Z"
+                stroke="var(--shield-green)" stroke-width="1" fill="none" opacity="0.25"/>
+        </svg>
+      </div>
+      <div class="shield-label">
+        <div class="e7-text fade-up">Microsoft 365 E7</div>
+        <div class="ms-text fade-up">Security &amp; Compliance</div>
+      </div>
+    </div>
+    <h1 class="headline fade-up" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-top: 8px;">
+      The <span class="green-text">confidence layer</span>
+    </h1>
+    <div class="pillars">
+      <div class="pillar">Protect</div>
+      <div class="pillar">Detect</div>
+      <div class="pillar">Respond</div>
+      <div class="pillar">Govern</div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SCENE 8 — Future State: Move Fast, Stay Trusted
+       ===================================================== -->
+  <section class="scene scene-future" aria-label="Scene 8: The Future">
+    <div class="accent-glow" style="background: var(--copilot-purple); top: -200px; left: 30%;"></div>
+    <div class="accent-glow" style="background: var(--shield-green); bottom: -200px; right: 20%;"></div>
+    <div class="label fade-up">The future</div>
+    <h1 class="future-tagline fade-up">
+      <span class="gradient-text">Move fast.</span><br>
+      <span class="green-text">Stay trusted.</span>
+    </h1>
+    <p class="subline fade-up">
+      AI superpowers plus Microsoft E7 security.<br>
+      Speed and safety — not a trade-off, a strategy.
+    </p>
+    <div class="cta-bar">
+      <div class="cta-pill">Let's build this future</div>
+      <div class="cta-sub">Together.</div>
+    </div>
+  </section>
+
+</div><!-- /presentation -->
+
+<script src="script.js"></script>
+</body>
+</html>
